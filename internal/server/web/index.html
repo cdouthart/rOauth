@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rOauth — Local OAuth 2.0 & OIDC Laboratory</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>rOauth</span>
+      <span class="badge">Local &amp; Air-Gapped OAuth/OIDC Lab</span>
+    </div>
+    <div class="env-bar">
+      <span class="muted">Env:</span>
+      <select id="envSelect"></select>
+      <span class="muted">Client:</span>
+      <select id="clientSelect"></select>
+      <button onclick="openSection('clients')">Clients</button>
+      <button onclick="openSection('environments')">Environments</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <nav>
+      <div class="nav-group">
+        <div class="nav-title">Interactive &amp; Grant Flows</div>
+        <button class="nav-item active" data-section="authcode" onclick="openSection('authcode', this)">Authorization Code</button>
+        <button class="nav-item" data-section="implicit" onclick="openSection('implicit', this)">Implicit Flow</button>
+        <button class="nav-item" data-section="hybrid" onclick="openSection('hybrid', this)">Hybrid Flow</button>
+        <button class="nav-item" data-section="client_credentials" onclick="openSection('client_credentials', this)">Client Credentials</button>
+        <button class="nav-item" data-section="device" onclick="openSection('device', this)">Device Authorization</button>
+        <button class="nav-item" data-section="ropc" onclick="openSection('ropc', this)">Password (ROPC)</button>
+        <button class="nav-item" data-section="ciba" onclick="openSection('ciba', this)">CIBA Backchannel</button>
+        <button class="nav-item" data-section="refresh" onclick="openSection('refresh', this)">Refresh Token</button>
+        <button class="nav-item" data-section="token_exchange" onclick="openSection('token_exchange', this)">Token Exchange</button>
+        <button class="nav-item" data-section="jwt_bearer" onclick="openSection('jwt_bearer', this)">JWT Bearer Grant</button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Token &amp; Session</div>
+        <button class="nav-item" data-section="userinfo" onclick="openSection('userinfo', this)">UserInfo</button>
+        <button class="nav-item" data-section="introspect" onclick="openSection('introspect', this)">Introspection</button>
+        <button class="nav-item" data-section="revoke" onclick="openSection('revoke', this)">Revocation</button>
+        <button class="nav-item" data-section="logout" onclick="openSection('logout', this)">RP-Initiated Logout</button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Tools &amp; Config</div>
+        <button class="nav-item" data-section="clients" onclick="openSection('clients', this)">OAuth Clients</button>
+        <button class="nav-item" data-section="environments" onclick="openSection('environments', this)">Environments</button>
+        <button class="nav-item" data-section="discovery" onclick="openSection('discovery', this)">Discovery / WebFinger / DCR</button>
+        <button class="nav-item" data-section="jwt_tool" onclick="openSection('jwt_tool', this)">JWT Inspector &amp; Builder</button>
+        <button class="nav-item" data-section="keys" onclick="openSection('keys', this)">Key Manager (JWKS)</button>
+        <button class="nav-item" data-section="history" onclick="openSection('history', this)">History</button>
+      </div>
+    </nav>
+
+    <main id="mainContent">
+      <!-- Populated dynamically by app.js -->
+    </main>
+
+    <aside class="inspector">
+      <div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <strong>Token Vault</strong>
+          <button class="sm" onclick="clearVault()">Clear</button>
+        </div>
+        <div id="tokenVault">
+          <div class="muted">No tokens captured yet. Run a flow to populate tokens.</div>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);width:100%" />
+
+      <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <strong>HTTP Wire Inspector</strong>
+          <span id="traceBadge"></span>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="setTraceTab('response', this)">Response</button>
+          <button class="tab-btn" onclick="setTraceTab('request', this)">Request</button>
+          <button class="tab-btn" onclick="setTraceTab('curl', this)">cURL</button>
+        </div>
+        <div id="traceView">
+          <div class="muted">Execute any flow or endpoint call to inspect HTTP traffic.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
